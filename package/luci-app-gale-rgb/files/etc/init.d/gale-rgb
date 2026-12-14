@@ -1,0 +1,23 @@
+#!/bin/sh /etc/rc.common
+
+START=95
+STOP=10
+USE_PROCD=1
+
+start_service() {
+	. /lib/functions.sh
+	config_load gale-rgb
+	config_get r settings last_red 0
+	config_get g settings last_green 0
+	config_get b settings last_blue 255
+	for pair in "LED0_Red:$r" "LED0_Green:$g" "LED0_Blue:$b"; do
+		name="${pair%%:*}"; value="${pair#*:}"
+		[ -w "/sys/class/leds/$name/brightness" ] && echo "$value" > "/sys/class/leds/$name/brightness"
+	done
+	procd_open_instance
+	procd_set_param command /usr/sbin/gale-rgb-scheduler
+	procd_set_param respawn 3600 5 5
+	procd_close_instance
+}
+
+stop_service() { :; }

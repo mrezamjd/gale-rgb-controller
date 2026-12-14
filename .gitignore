@@ -1,7 +1,5 @@
 *.apk
 *.ipk
-*.o
-*.so
-*.tmp
+*.pem.private
+*repo-private*.pem
 .DS_Store
-Thumbs.db

@@ -1,15 +1,7 @@
 {
   "luci-app-gale-rgb": {
-    "description": "Grant access to Gale RGB LED controller",
-    "read": {
-      "ubus": {
-        "luci.gale_rgb": [ "status" ]
-      }
-    },
-    "write": {
-      "ubus": {
-        "luci.gale_rgb": [ "apply" ]
-      }
-    }
+    "description": "Manage Gale RGB LEDs, schedules and saved presets",
+    "read": { "ubus": { "luci.gale_rgb": [ "status", "schedule_list" ] } },
+    "write": { "ubus": { "luci.gale_rgb": [ "apply", "schedule_add", "schedule_toggle", "schedule_delete" ] } }
   }
 }

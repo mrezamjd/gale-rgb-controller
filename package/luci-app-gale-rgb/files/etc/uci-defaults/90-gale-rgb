@@ -1,0 +1,8 @@
+#!/bin/sh
+uci -q get gale-rgb.settings >/dev/null || uci set gale-rgb.settings='settings'
+uci -q get gale-rgb.settings.last_red >/dev/null || uci set gale-rgb.settings.last_red='0'
+uci -q get gale-rgb.settings.last_green >/dev/null || uci set gale-rgb.settings.last_green='0'
+uci -q get gale-rgb.settings.last_blue >/dev/null || uci set gale-rgb.settings.last_blue='255'
+uci -q commit gale-rgb
+/etc/init.d/gale-rgb enable 2>/dev/null || true
+exit 0
